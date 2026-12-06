@@ -38,9 +38,13 @@ class UserController extends Controller
             ->where('sender_id', $user->id)
             ->first();
 
+        $apiTokens = auth()->id() === $user->id
+            ? $user->tokens()->where('revoked', false)->latest()->get()
+            : collect();
+
         return view('users.show', compact(
             'user', 'gods', 'friends', 'isFriend',
-            'outgoingRequest', 'incomingRequest'
+            'outgoingRequest', 'incomingRequest', 'apiTokens'
         ));
     }
 }

@@ -16,6 +16,40 @@
                 Username: {{ $user->username }}
             </p>
 
+            @if (auth()->id() === $user->id)
+                <section class="card p-4 mb-5">
+                    <h2 class="h4">REST API — OAuth2 (Laravel Passport)</h2>
+                    <p>Создай персональный токен для запросов из Postman. Он показывается один раз.</p>
+
+                    <form action="{{ route('api-tokens.store') }}" method="POST" class="mb-3">
+                        @csrf
+                        <button type="submit" class="btn btn-primary">Создать API-токен</button>
+                    </form>
+
+                    @if (session('api_token'))
+                        <div class="alert alert-success">
+                            <p class="mb-2"><strong>Новый токен — скопируй сейчас:</strong></p>
+                            <code style="overflow-wrap:anywhere;user-select:all">{{ session('api_token') }}</code>
+                            <p class="mt-2 mb-0">В Postman: Authorization → Bearer Token. Не передавай токен другим людям.</p>
+                        </div>
+                    @endif
+
+                    <h3 class="h5">Мои активные токены</h3>
+                    @forelse ($apiTokens as $apiToken)
+                        <div class="d-flex align-items-center gap-3 flex-wrap mb-2">
+                            <span>{{ $apiToken->name }} ({{ $apiToken->created_at->format('d.m.Y H:i') }})</span>
+                            <form action="{{ route('api-tokens.destroy', $apiToken->id) }}" method="POST">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Отозвать</button>
+                            </form>
+                        </div>
+                    @empty
+                        <p class="text-muted">Активных токенов пока нет.</p>
+                    @endforelse
+                </section>
+            @endif
+
             @if (auth()->id() !== $user->id)
                 @if ($isFriend)
                     <form action="{{ route('friends.destroy', $user) }}" method="POST" class="mb-4">

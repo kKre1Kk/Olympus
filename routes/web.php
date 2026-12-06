@@ -7,6 +7,7 @@ use App\Http\Controllers\CommentController;
 use App\Http\Controllers\FriendController;
 use App\Http\Controllers\FriendRequestController;
 use App\Http\Controllers\FeedController;
+use App\Http\Controllers\ApiTokenController;
 
 Route::get('/', function () {
     return redirect()->route('gods.index');
@@ -47,6 +48,12 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/users/{user}', [UserController::class, 'show'])
         ->name('users.show');
+
+    Route::post('/profile/api-tokens', [ApiTokenController::class, 'store'])
+        ->name('api-tokens.store');
+
+    Route::delete('/profile/api-tokens/{token}', [ApiTokenController::class, 'destroy'])
+        ->name('api-tokens.destroy');
 
     Route::get('/admin/gods/trashed', [GodController::class, 'trashed'])
         ->middleware('can:admin')
