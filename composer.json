@@ -13,7 +13,9 @@
         "php": "^8.2",
         "ext-gd": "*",
         "laravel/framework": "^12.0",
-        "laravel/tinker": "^2.10.1"
+        "laravel/passport": "^13.12",
+        "laravel/tinker": "^2.10.1",
+        "phpseclib/phpseclib": "^4.0.4"
     },
     "require-dev": {
         "ext-pdo_sqlite": "*",
